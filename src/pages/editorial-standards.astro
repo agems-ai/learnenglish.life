@@ -1,0 +1,247 @@
+---
+import Base from '@/layouts/Base.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import { AUTHOR_LIST } from '@/data/authors';
+---
+
+<Base
+  title="Editorial Standards & Review Methodology | LearnEnglish.Life"
+  description="Exactly how we research, test, score and update every English learning platform we cover. Independent process, named reviewers, real accounts, real lessons."
+>
+  <Header />
+
+  <section class="bg-emerald-700 py-12">
+    <div class="max-w-4xl mx-auto px-4">
+      <nav class="text-sm text-emerald-100 mb-2" aria-label="Breadcrumb">
+        <a href="/" class="hover:underline">Home</a>
+        <span class="mx-1">/</span>
+        <span class="text-white">Editorial Standards</span>
+      </nav>
+      <h1 class="text-3xl md:text-4xl font-bold text-white mb-2">Editorial Standards</h1>
+      <p class="text-emerald-100 text-lg">
+        How we research, test and update every review on LearnEnglish.Life. No anonymous bylines,
+        no rented "expert quotes", no marketing copy in disguise.
+      </p>
+      <p class="text-emerald-200 text-sm mt-3">Last reviewed: May 2026</p>
+    </div>
+  </section>
+
+  <section class="py-12">
+    <div class="max-w-3xl mx-auto px-4 space-y-10 text-neutral-300 leading-relaxed">
+
+      <div>
+        <h2 class="text-2xl font-bold text-white mb-3">Our promise to readers</h2>
+        <p class="mb-3">
+          LearnEnglish.Life is funded by affiliate commissions. That creates a real conflict of interest, and
+          most affiliate-funded review sites quietly let it shape their rankings. We do four things to keep that
+          honest:
+        </p>
+        <ol class="list-decimal list-inside space-y-2 ml-2">
+          <li>Every review is signed by a named reviewer with verifiable teaching credentials.</li>
+          <li>Commission rate has zero input into ranking position. Higher-paying platforms do not get a halo.</li>
+          <li>Every review has a Cons section. If we cannot find any, we have not tested the platform thoroughly enough yet.</li>
+          <li>We update reviews when pricing or features change. The "Last updated" date is real, not auto-bumped.</li>
+        </ol>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-white mb-3">How we test a tutoring marketplace</h2>
+        <p class="mb-3">
+          Tutoring platforms (iTalki, Preply, Cambly, Verbling, LanguaTalk, See Guru, LiveXP) get the same
+          eight-step process. This is the work that happens before the first paragraph of a review is written.
+        </p>
+        <ol class="list-decimal list-inside space-y-3 ml-2">
+          <li>
+            <strong class="text-white">Open a real student account</strong> using a personal email, never a
+            press contact. We pay with a real card.
+          </li>
+          <li>
+            <strong class="text-white">Filter for an entry-level tutor</strong> in the cheapest pricing band the
+            platform offers, then book the cheapest available trial.
+          </li>
+          <li>
+            <strong class="text-white">Take at least 3 trial or paid lessons</strong> with different tutors
+            covering different goals: general conversation, exam prep, business English. We record what we
+            actually learned, not just how the call went.
+          </li>
+          <li>
+            <strong class="text-white">Verify pricing on the checkout page</strong>, not the marketing page. If
+            the homepage advertises "from $5/hr" and the cheapest tutor on the day we tested was $11, the review
+            says $11.
+          </li>
+          <li>
+            <strong class="text-white">Test the cancellation and refund flow</strong>. Auto-renewal traps,
+            hidden fees and slow refunds are the most common complaints in user reviews and the most common
+            things review sites quietly hide.
+          </li>
+          <li>
+            <strong class="text-white">Cross-check against 50+ recent third-party reviews</strong> from
+            Trustpilot, Reddit (r/EnglishLearning, r/learnenglish), App Store and Google Play. We weight the
+            recent ones heaviest because the platforms change.
+          </li>
+          <li>
+            <strong class="text-white">Score across six dimensions</strong>: teacher quality, pricing
+            transparency, scheduling and flexibility, learning outcomes, customer support, overall value. Each
+            is rated 1 to 10. The headline rating is the average, not a marketing-team decision.
+          </li>
+          <li>
+            <strong class="text-white">Set a refresh date</strong>. Marketplace reviews are checked at least
+            twice a year, and any time a reader emails about a change.
+          </li>
+        </ol>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-white mb-3">How we test a self-study app</h2>
+        <p class="mb-3">
+          Apps (Duolingo, Babbel, Busuu, Memrise, Mondly, Rosetta Stone, Pimsleur, ELSA Speak, FluentU) get a
+          different process because the value comes from sustained use, not a single lesson.
+        </p>
+        <ol class="list-decimal list-inside space-y-3 ml-2">
+          <li>
+            <strong class="text-white">Buy at least the cheapest paid tier.</strong> Free tiers are a marketing
+            funnel; the real product is paid.
+          </li>
+          <li>
+            <strong class="text-white">Commit to one full week of daily use</strong>, minimum 20 minutes a day.
+            For longer programs (Pimsleur, Rosetta Stone) we extend to 14 days.
+          </li>
+          <li>
+            <strong class="text-white">Take a placement test before and a self-test after</strong>. We track
+            what new vocabulary and what new structures we can actually produce, not just recognise.
+          </li>
+          <li>
+            <strong class="text-white">Document the upsell path</strong>. Push notifications, paywalls,
+            grandfathered pricing changes. A confusing upsell is a real cost to the learner.
+          </li>
+          <li>
+            <strong class="text-white">Compare against the closest competitor</strong> on the same week. Babbel
+            vs Busuu, Memrise vs Mondly, Pimsleur vs Rosetta Stone. Reviews live in pairs.
+          </li>
+        </ol>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-white mb-3">How we score</h2>
+        <p class="mb-3">
+          The headline rating on every review is the average of six sub-scores, rounded to one decimal place.
+          The sub-scores are:
+        </p>
+        <div class="grid sm:grid-cols-2 gap-3 mb-3">
+          <div class="p-4 bg-neutral-900/60 border border-neutral-800 rounded-lg">
+            <div class="font-semibold text-white">Teacher / content quality</div>
+            <div class="text-sm text-neutral-400">Tutor selection or curriculum design</div>
+          </div>
+          <div class="p-4 bg-neutral-900/60 border border-neutral-800 rounded-lg">
+            <div class="font-semibold text-white">Pricing transparency</div>
+            <div class="text-sm text-neutral-400">Marketing claim vs checkout reality</div>
+          </div>
+          <div class="p-4 bg-neutral-900/60 border border-neutral-800 rounded-lg">
+            <div class="font-semibold text-white">Flexibility</div>
+            <div class="text-sm text-neutral-400">Scheduling, cancellation, refund</div>
+          </div>
+          <div class="p-4 bg-neutral-900/60 border border-neutral-800 rounded-lg">
+            <div class="font-semibold text-white">Learning outcomes</div>
+            <div class="text-sm text-neutral-400">Measurable progress per hour invested</div>
+          </div>
+          <div class="p-4 bg-neutral-900/60 border border-neutral-800 rounded-lg">
+            <div class="font-semibold text-white">Support</div>
+            <div class="text-sm text-neutral-400">Response time, refund handling</div>
+          </div>
+          <div class="p-4 bg-neutral-900/60 border border-neutral-800 rounded-lg">
+            <div class="font-semibold text-white">Overall value</div>
+            <div class="text-sm text-neutral-400">Outcome divided by price</div>
+          </div>
+        </div>
+        <p>
+          Anything below 6.0 we do not publish a buy recommendation for. Anything 9.0 or above appears in our
+          top picks. The full score sheet for each platform is available on request to
+          <a href="mailto:reviews@learnenglish.life" class="text-emerald-400 hover:underline">reviews@learnenglish.life</a>.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-white mb-3">How we handle conflicts of interest</h2>
+        <ul class="space-y-3 list-disc list-inside ml-2">
+          <li>
+            <strong class="text-white">Affiliate commission is disclosed at the top of every review.</strong>
+            See our <a href="/affiliate-disclosure/" class="text-emerald-400 hover:underline">full affiliate disclosure</a>.
+          </li>
+          <li>
+            <strong class="text-white">Sponsored content is labelled.</strong> If a section is paid placement,
+            it carries a "Sponsored" tag and is excluded from comparison rankings.
+          </li>
+          <li>
+            <strong class="text-white">No platform reviews itself.</strong> Reviewers are barred from covering
+            platforms where they have a current paid teaching contract beyond a single test booking.
+          </li>
+          <li>
+            <strong class="text-white">No deletion for negative coverage.</strong> Platforms regularly ask us to
+            soften criticism. Our public answer is no.
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-white mb-3">Use of AI tools</h2>
+        <p class="mb-3">
+          We use AI tools for research support: grammar checks, summarising long Trustpilot threads,
+          translation of non-English user reviews into English, and generating non-photographic
+          illustrations (hero graphics, icons). We do not publish AI-generated review text. Every paragraph
+          in every review is written or substantially rewritten by the named human author at the top of the page.
+        </p>
+        <p>
+          Our author avatars are monogram graphics, not photographs. Real photos of the team are available
+          on request to <a href="mailto:press@learnenglish.life" class="text-emerald-400 hover:underline">press@learnenglish.life</a>.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-white mb-3">Corrections policy</h2>
+        <p class="mb-3">
+          Found something out of date or factually wrong? Email
+          <a href="mailto:corrections@learnenglish.life" class="text-emerald-400 hover:underline">corrections@learnenglish.life</a>
+          and we will respond within two working days.
+        </p>
+        <p>
+          Substantive corrections (a wrong price, a wrong feature claim, a wrong pass mark) are noted in a
+          "Corrections" line at the bottom of the affected review, with the date the correction was made and
+          what changed. We do not silently re-edit pages.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-white mb-3">Who reviews what</h2>
+        <p class="mb-4">
+          Each desk is owned by one named editor whose LinkedIn is published on this site. Specialist
+          areas (TOEFL scoring, IELTS Speaking band 7+, Business English for finance professionals) bring
+          in named freelance reviewers from our tutor network who actually teach in that specialism.
+        </p>
+        <div class="grid sm:grid-cols-2 gap-4">
+          {AUTHOR_LIST.map(a => (
+            <a href={`/authors/${a.slug}/`} class="p-4 bg-neutral-900/60 border border-neutral-800 hover:border-emerald-600/50 rounded-lg transition-colors">
+              <img src={a.photo} alt={a.name} class="w-14 h-14 rounded-full object-cover border border-neutral-700 mb-2" loading="lazy" />
+              <div class="font-semibold text-white text-sm">{a.name}</div>
+              <div class="text-xs text-emerald-400">{a.role}</div>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-white mb-3">Publisher</h2>
+        <p class="mb-2">LearnEnglish.Life is owned and operated by:</p>
+        <address class="not-italic text-neutral-300 leading-relaxed">
+          <strong class="text-white">VANTIX DANIEL LTD</strong><br />
+          2810 N Church St, PMB 624109<br />
+          Wilmington, DE 19802-4447<br />
+          United States
+        </address>
+      </div>
+
+    </div>
+  </section>
+
+  <Footer />
+</Base>

@@ -4,98 +4,296 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import LevelTest from '../../components/LevelTest';
 
-const structuredData = {
+const pageUrl = 'https://learnenglish.life/tools/english-level-test/';
+
+const quizSchema = {
   "@context": "https://schema.org",
   "@type": "Quiz",
   "name": "English Level Test (CEFR A1 to C2)",
-  "description": "Free 25-question English placement test. Get your CEFR level from A1 to C2 with personalized recommendations on what to study next.",
-  "url": "https://learnenglish.life/tools/english-level-test/",
+  "description": "Free 25-question English placement test. Get your CEFR level from A1 to C2 with tailored study advice.",
+  "url": pageUrl,
   "educationalLevel": "A1, A2, B1, B2, C1, C2",
   "learningResourceType": "Assessment",
   "inLanguage": "en",
-  "isAccessibleForFree": true
+  "isAccessibleForFree": true,
+  "educationalAlignment": {
+    "@type": "AlignmentObject",
+    "alignmentType": "educationalLevel",
+    "educationalFramework": "Common European Framework of Reference for Languages (CEFR)",
+    "targetName": "A1-C2"
+  },
+  "provider": {
+    "@type": "Organization",
+    "name": "LearnEnglish.Life",
+    "url": "https://learnenglish.life/"
+  }
 };
+
+const faqs = [
+  { question: "How accurate is this English level test?", answer: "It's a self-assessment based on grammar and vocabulary patterns typical of each CEFR band. Results usually fall within one level of a formal exam. For a certificate-grade result, take Cambridge, IELTS, or TOEFL." },
+  { question: "What is CEFR?", answer: "CEFR stands for Common European Framework of Reference for Languages. It's the six-level scale (A1, A2, B1, B2, C1, C2) used by schools, employers, and exam boards worldwide to describe language ability consistently across English, Spanish, French, and other languages." },
+  { question: "How long does the test take?", answer: "Most people finish in 10 to 15 minutes. There is no timer, so you can pause between questions. The 25 questions get progressively harder, mirroring how the CEFR ladder steps from beginner to proficient." },
+  { question: "Does the test cover speaking or listening?", answer: "No. It covers grammar, vocabulary, and reading only. Your speaking and listening level may be different. For a full assessment including speaking, book a trial lesson with a certified tutor." },
+  { question: "Is it really free with no signup?", answer: "Yes. No email, no account, no credit card. The test runs entirely in your browser and does not store answers on our server." },
+  { question: "Can I retake the test?", answer: "As many times as you like. For the most honest score, take it when you're rested and avoid looking up answers." },
+  { question: "What does A2 or B1 mean for my job or visa?", answer: "Most employers and visa processes use CEFR or equivalent scales. B1 is usually the minimum for customer-facing roles in English, B2 for most professional work, and C1 for academic or specialist positions. Visa minimums vary by country but cluster around A2 to B2 for long-term residence." },
+  { question: "What should I do after getting my level?", answer: "Your result page shows a tailored study plan. The fastest way to climb one level is regular speaking practice with a real tutor, not more app time. Beginners benefit most from patient 1 on 1 lessons; intermediate learners need conversation volume; advanced learners need feedback on specific gaps." }
+];
+
+const description = "Free 25-question English level test. Get your CEFR grade (A1 to C2) in 10 minutes with tailored study advice. No signup, mobile-friendly.";
 ---
 
 <Base
-  title="Free English Level Test (CEFR A1 to C2) | LearnEnglish.Life"
-  description="Find out your CEFR English level in 10 minutes. 25 questions covering grammar, vocabulary, and expressions. Get tailored study advice for your level."
-  canonicalUrl="https://learnenglish.life/tools/english-level-test/"
+  title="English Level Test: Free CEFR Placement Test (A1 to C2)"
+  description={description}
+  canonicalUrl={pageUrl}
   type="website"
+  image="/og-default.png"
+  faqSchema={{ faqs }}
+  customSchemas={[quizSchema]}
 >
-  <Fragment slot="structured-data">
-    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
-  </Fragment>
-
   <Header />
 
   <!-- Hero -->
-  <section class="bg-gradient-to-b from-emerald-950/40 to-neutral-950 py-12 px-4">
+  <section class="bg-gradient-to-b from-emerald-950/40 to-neutral-950 py-10 px-4 border-b border-neutral-800">
     <div class="max-w-3xl mx-auto text-center">
-      <div class="inline-block px-3 py-1 bg-emerald-900/40 text-emerald-300 text-xs font-semibold rounded-full uppercase tracking-wider mb-4">Free, no signup</div>
-      <h1 class="text-3xl md:text-5xl font-bold text-white mb-4">What's Your English Level?</h1>
-      <p class="text-lg text-slate-300 max-w-2xl mx-auto">
-        A quick 25-question test mapped to the CEFR scale (A1 to C2). Used by schools, employers, and exam boards worldwide. Get your level plus practical next steps.
+      <nav aria-label="Breadcrumb" class="text-xs text-slate-400 mb-4">
+        <a href="/" class="hover:text-emerald-400">Home</a>
+        <span class="mx-2">/</span>
+        <a href="/tools/" class="hover:text-emerald-400">Tools</a>
+        <span class="mx-2">/</span>
+        <span class="text-slate-200">English Level Test</span>
+      </nav>
+      <div class="inline-block px-3 py-1 bg-emerald-900/40 text-emerald-300 text-xs font-semibold rounded-full uppercase tracking-wider mb-4">Free · No signup · 10 minutes</div>
+      <h1 class="text-3xl md:text-5xl font-bold text-white mb-4">English Level Test: Find Your CEFR Grade</h1>
+      <p class="text-lg text-slate-300 max-w-2xl mx-auto mb-4">
+        Take a free 25-question English level test and get your CEFR placement (A1 to C2) in about 10 minutes. No account, no credit card. Your result page comes with tailored advice on what to study next.
       </p>
+      <div class="flex flex-wrap justify-center gap-3 text-xs text-slate-400 mb-6">
+        <span class="flex items-center gap-1"><span class="text-emerald-400">✓</span> 25 questions</span>
+        <span class="flex items-center gap-1"><span class="text-emerald-400">✓</span> Grammar, vocabulary, expressions</span>
+        <span class="flex items-center gap-1"><span class="text-emerald-400">✓</span> CEFR result from A1 to C2</span>
+        <span class="flex items-center gap-1"><span class="text-emerald-400">✓</span> Works on mobile</span>
+      </div>
+      <!-- Jump links -->
+      <div class="flex flex-wrap justify-center gap-2 text-xs">
+        <a href="#how-it-works" class="px-3 py-1 bg-neutral-800 hover:bg-neutral-700 text-slate-300 rounded-full transition-colors">How it works</a>
+        <a href="#cefr-levels" class="px-3 py-1 bg-neutral-800 hover:bg-neutral-700 text-slate-300 rounded-full transition-colors">CEFR levels</a>
+        <a href="#what-to-do" class="px-3 py-1 bg-neutral-800 hover:bg-neutral-700 text-slate-300 rounded-full transition-colors">After the test</a>
+        <a href="#other-tests" class="px-3 py-1 bg-neutral-800 hover:bg-neutral-700 text-slate-300 rounded-full transition-colors">Official exams</a>
+        <a href="#faq" class="px-3 py-1 bg-neutral-800 hover:bg-neutral-700 text-slate-300 rounded-full transition-colors">FAQ</a>
+      </div>
     </div>
   </section>
 
   <LevelTest client:load />
 
-  <!-- CEFR Reference -->
-  <section class="py-12 px-4 bg-neutral-900 border-t border-neutral-800">
+  <!-- How it works -->
+  <section id="how-it-works" class="py-12 px-4 bg-neutral-950 border-t border-neutral-800 scroll-mt-20">
     <div class="max-w-4xl mx-auto">
-      <h2 class="text-2xl font-bold text-white mb-6 text-center">What CEFR levels mean</h2>
-      <div class="grid md:grid-cols-2 gap-4">
-        <div class="bg-neutral-950 border border-neutral-800 rounded-xl p-5">
-          <p class="font-bold text-emerald-400 mb-1">A1 — Beginner</p>
-          <p class="text-sm text-slate-300">Basic phrases, introductions, simple questions.</p>
+      <h2 class="text-2xl md:text-3xl font-bold text-white mb-6">How the English level test works</h2>
+      <p class="text-slate-300 mb-6 leading-relaxed">
+        The questions start easy and get harder as you go. Each one maps to a specific CEFR band, roughly four questions per level from A1 through C2. Your final CEFR grade is the highest band where you answered at least half the questions correctly. This matches how language schools place new students: not by the toughest question you can solve, but by the level where you are consistently reliable.
+      </p>
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-5">
+          <p class="text-emerald-400 font-bold text-sm mb-1">Step 1</p>
+          <h3 class="text-white font-semibold mb-2">Answer 25 questions</h3>
+          <p class="text-sm text-slate-400">Multiple choice, no typing. Pick the option that sounds most natural or grammatically correct.</p>
         </div>
-        <div class="bg-neutral-950 border border-neutral-800 rounded-xl p-5">
-          <p class="font-bold text-emerald-400 mb-1">A2 — Elementary</p>
-          <p class="text-sm text-slate-300">Routine tasks, familiar topics, short exchanges.</p>
+        <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-5">
+          <p class="text-emerald-400 font-bold text-sm mb-1">Step 2</p>
+          <h3 class="text-white font-semibold mb-2">Get your CEFR level</h3>
+          <p class="text-sm text-slate-400">A1, A2, B1, B2, C1, or C2. We show the number of correct answers and what the level means in practice.</p>
         </div>
-        <div class="bg-neutral-950 border border-neutral-800 rounded-xl p-5">
-          <p class="font-bold text-emerald-400 mb-1">B1 — Intermediate</p>
-          <p class="text-sm text-slate-300">Travel situations, opinions on familiar subjects.</p>
-        </div>
-        <div class="bg-neutral-950 border border-neutral-800 rounded-xl p-5">
-          <p class="font-bold text-emerald-400 mb-1">B2 — Upper-Intermediate</p>
-          <p class="text-sm text-slate-300">Fluent discussions, abstract topics, detailed writing.</p>
-        </div>
-        <div class="bg-neutral-950 border border-neutral-800 rounded-xl p-5">
-          <p class="font-bold text-emerald-400 mb-1">C1 — Advanced</p>
-          <p class="text-sm text-slate-300">Professional and academic English, complex ideas.</p>
-        </div>
-        <div class="bg-neutral-950 border border-neutral-800 rounded-xl p-5">
-          <p class="font-bold text-emerald-400 mb-1">C2 — Proficient</p>
-          <p class="text-sm text-slate-300">Near-native understanding and expression.</p>
+        <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-5">
+          <p class="text-emerald-400 font-bold text-sm mb-1">Step 3</p>
+          <h3 class="text-white font-semibold mb-2">Use the study plan</h3>
+          <p class="text-sm text-slate-400">Every result page includes targeted advice and links to guides and tutors that match your level.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section class="py-12 px-4 bg-neutral-950 border-t border-neutral-800">
-    <div class="max-w-3xl mx-auto">
-      <h2 class="text-2xl font-bold text-white mb-6">Frequently asked</h2>
+  <!-- What the questions cover -->
+  <section class="py-12 px-4 bg-neutral-900 border-t border-neutral-800">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-2xl md:text-3xl font-bold text-white mb-6">What the 25 questions cover</h2>
+      <p class="text-slate-300 mb-6 leading-relaxed">
+        The test samples three of the four core language skills. Speaking is the only one we can't measure through a browser, so for that you'll want a trial lesson with a tutor.
+      </p>
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="bg-neutral-950 border border-neutral-800 rounded-xl p-5">
+          <h3 class="font-bold text-emerald-400 mb-2">Grammar</h3>
+          <p class="text-sm text-slate-300">Tenses (present, past, future, perfect), conditionals, passive voice, reported speech, inversion, modal verbs, relative clauses.</p>
+        </div>
+        <div class="bg-neutral-950 border border-neutral-800 rounded-xl p-5">
+          <h3 class="font-bold text-emerald-400 mb-2">Vocabulary</h3>
+          <p class="text-sm text-slate-300">Core words at each level, common collocations, phrasal verbs, advanced vocabulary like "ubiquitous" or "ephemeral" at C1 and C2.</p>
+        </div>
+        <div class="bg-neutral-950 border border-neutral-800 rounded-xl p-5">
+          <h3 class="font-bold text-emerald-400 mb-2">Expressions and idioms</h3>
+          <p class="text-sm text-slate-300">Set phrases and idiomatic English like "bite the bullet" or "caught red-handed". These separate intermediate from advanced learners.</p>
+        </div>
+        <div class="bg-neutral-950 border border-neutral-800 rounded-xl p-5">
+          <h3 class="font-bold text-emerald-400 mb-2">Register and nuance</h3>
+          <p class="text-sm text-slate-300">Formal vs informal choices, subjunctive, reduced relatives, and other fine distinctions that show up at B2 and above.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CEFR Reference -->
+  <section id="cefr-levels" class="py-12 px-4 bg-neutral-950 border-t border-neutral-800 scroll-mt-20">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-2xl md:text-3xl font-bold text-white mb-3">What the CEFR levels mean</h2>
+      <p class="text-slate-300 mb-6 leading-relaxed">
+        CEFR (Common European Framework of Reference for Languages) is the global standard for describing language ability. Six levels, from total beginner to near-native. Most official exams (IELTS, TOEFL, Cambridge) map their scores to a CEFR band.
+      </p>
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-5">
+          <p class="font-bold text-emerald-400 mb-1">A1, Beginner</p>
+          <p class="text-sm text-slate-300">Basic phrases, introductions, simple questions. Can order food, give your name, understand slow speech on familiar topics.</p>
+        </div>
+        <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-5">
+          <p class="font-bold text-emerald-400 mb-1">A2, Elementary</p>
+          <p class="text-sm text-slate-300">Routine tasks, familiar topics, short exchanges. Enough for tourism and basic shopping.</p>
+        </div>
+        <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-5">
+          <p class="font-bold text-emerald-400 mb-1">B1, Intermediate</p>
+          <p class="text-sm text-slate-300">Travel situations, opinions on familiar subjects, simple written reports. Typical minimum for customer-facing jobs.</p>
+        </div>
+        <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-5">
+          <p class="font-bold text-emerald-400 mb-1">B2, Upper-Intermediate</p>
+          <p class="text-sm text-slate-300">Fluent discussions, abstract topics, detailed writing. Required for most professional work and many universities.</p>
+        </div>
+        <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-5">
+          <p class="font-bold text-emerald-400 mb-1">C1, Advanced</p>
+          <p class="text-sm text-slate-300">Professional and academic English, complex ideas, implicit meaning. Needed for top universities and specialist roles.</p>
+        </div>
+        <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-5">
+          <p class="font-bold text-emerald-400 mb-1">C2, Proficient</p>
+          <p class="text-sm text-slate-300">Near-native understanding and expression. Can follow native speakers at full speed including jokes and references.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What to do with result -->
+  <section id="what-to-do" class="py-12 px-4 bg-neutral-900 border-t border-neutral-800 scroll-mt-20">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-2xl md:text-3xl font-bold text-white mb-3">What to do after you get your level</h2>
+      <p class="text-slate-300 mb-6 leading-relaxed">
+        Knowing your CEFR level is only useful if it changes what you do next. Here's what works at each stage, based on years of tutoring and our own testing.
+      </p>
       <div class="space-y-4">
-        <details class="bg-neutral-900 border border-neutral-800 rounded-xl p-5">
-          <summary class="font-semibold text-white cursor-pointer">How accurate is this test?</summary>
-          <p class="text-slate-300 mt-3">It's an informal self-assessment based on grammar and vocabulary patterns typical for each CEFR band. Accuracy is usually within one level of a formal exam. For certification-grade results, take a Cambridge, IELTS, or TOEFL test.</p>
-        </details>
-        <details class="bg-neutral-900 border border-neutral-800 rounded-xl p-5">
-          <summary class="font-semibold text-white cursor-pointer">Does it test speaking or listening?</summary>
-          <p class="text-slate-300 mt-3">No. This test only covers grammar, vocabulary, and reading. Your speaking and listening levels may be higher or lower than the score you get here. Book a trial lesson with a certified tutor for a proper oral assessment.</p>
-        </details>
-        <details class="bg-neutral-900 border border-neutral-800 rounded-xl p-5">
-          <summary class="font-semibold text-white cursor-pointer">Can I retake it?</summary>
-          <p class="text-slate-300 mt-3">Yes, as often as you like. For the most honest result, take it when you're rested and without looking up answers.</p>
-        </details>
-        <details class="bg-neutral-900 border border-neutral-800 rounded-xl p-5">
-          <summary class="font-semibold text-white cursor-pointer">What should I do after getting my level?</summary>
-          <p class="text-slate-300 mt-3">Your result screen includes tailored advice and links to guides or tutoring platforms that match your level. The fastest way to climb one level is regular speaking practice with a tutor, not more app time.</p>
-        </details>
+        <div class="bg-neutral-950 border border-neutral-800 rounded-xl p-5">
+          <h3 class="font-bold text-white mb-2">A1 to A2: build core vocabulary and sentence patterns</h3>
+          <p class="text-slate-300 text-sm mb-3">At this stage, patient human tutors beat apps. You need someone to correct your first sentences and not rush you. See our <a href="/guides/best-english-tutors-for-beginners/" class="text-emerald-400 hover:underline">guide to beginner-friendly tutors</a> or play the <a href="/games/grammar/" class="text-emerald-400 hover:underline">grammar challenge</a> filtered to A1 and A2.</p>
+        </div>
+        <div class="bg-neutral-950 border border-neutral-800 rounded-xl p-5">
+          <h3 class="font-bold text-white mb-2">B1: shift from study to volume of practice</h3>
+          <p class="text-slate-300 text-sm mb-3">Most learners stall here because they keep studying instead of speaking. Book more tutor sessions, watch English content daily, and read graded material. <a href="/compare/" class="text-emerald-400 hover:underline">Compare tutoring platforms</a> to find an affordable option.</p>
+        </div>
+        <div class="bg-neutral-950 border border-neutral-800 rounded-xl p-5">
+          <h3 class="font-bold text-white mb-2">B2: exam prep and advanced grammar</h3>
+          <p class="text-slate-300 text-sm mb-3">This is where IELTS and Cambridge prep becomes realistic. Read our <a href="/guides/ielts-preparation-complete-guide/" class="text-emerald-400 hover:underline">IELTS preparation guide</a> and work with a tutor who knows the exam format.</p>
+        </div>
+        <div class="bg-neutral-950 border border-neutral-800 rounded-xl p-5">
+          <h3 class="font-bold text-white mb-2">C1 to C2: polish specifics, don't start over</h3>
+          <p class="text-slate-300 text-sm mb-3">Avoid the trap of generic courses. Work on your actual weaknesses: specialist vocabulary for your field, idioms, accent reduction. <a href="/compare/best-business-english-tutors/" class="text-emerald-400 hover:underline">Business and advanced tutors</a> give the targeted feedback you need.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Other official tests -->
+  <section id="other-tests" class="py-12 px-4 bg-neutral-950 border-t border-neutral-800 scroll-mt-20">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-2xl md:text-3xl font-bold text-white mb-3">Other English tests compared</h2>
+      <p class="text-slate-300 mb-6 leading-relaxed">
+        This test is a free self-check. If you need a score for visas, universities, or employers, here's how the main official exams compare.
+      </p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left border border-neutral-800 rounded-xl overflow-hidden">
+          <thead class="bg-neutral-900 text-slate-200">
+            <tr>
+              <th class="p-3 border-b border-neutral-800">Test</th>
+              <th class="p-3 border-b border-neutral-800">CEFR range</th>
+              <th class="p-3 border-b border-neutral-800">Valid for</th>
+              <th class="p-3 border-b border-neutral-800">Typical price</th>
+            </tr>
+          </thead>
+          <tbody class="text-slate-300">
+            <tr class="bg-neutral-950">
+              <td class="p-3 border-b border-neutral-800 font-semibold text-white">IELTS Academic</td>
+              <td class="p-3 border-b border-neutral-800">A2 to C2</td>
+              <td class="p-3 border-b border-neutral-800">2 years</td>
+              <td class="p-3 border-b border-neutral-800">$215 to $310</td>
+            </tr>
+            <tr class="bg-neutral-900/60">
+              <td class="p-3 border-b border-neutral-800 font-semibold text-white">TOEFL iBT</td>
+              <td class="p-3 border-b border-neutral-800">A2 to C2</td>
+              <td class="p-3 border-b border-neutral-800">2 years</td>
+              <td class="p-3 border-b border-neutral-800">$185 to $300</td>
+            </tr>
+            <tr class="bg-neutral-950">
+              <td class="p-3 border-b border-neutral-800 font-semibold text-white">Cambridge B2 First</td>
+              <td class="p-3 border-b border-neutral-800">B2</td>
+              <td class="p-3 border-b border-neutral-800">Lifetime</td>
+              <td class="p-3 border-b border-neutral-800">$200 to $260</td>
+            </tr>
+            <tr class="bg-neutral-900/60">
+              <td class="p-3 border-b border-neutral-800 font-semibold text-white">Cambridge C1 Advanced</td>
+              <td class="p-3 border-b border-neutral-800">C1</td>
+              <td class="p-3 border-b border-neutral-800">Lifetime</td>
+              <td class="p-3 border-b border-neutral-800">$220 to $280</td>
+            </tr>
+            <tr class="bg-neutral-950">
+              <td class="p-3 font-semibold text-white">Duolingo English Test</td>
+              <td class="p-3">A1 to C2</td>
+              <td class="p-3">2 years</td>
+              <td class="p-3">$65</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-slate-500 mt-4">Prices vary by country. Our <a href="/tools/english-level-test/" class="text-emerald-400 hover:underline">free level test</a> won't replace an official score, but it's a reliable pre-check before you spend money on one.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-12 px-4 bg-neutral-900 border-t border-neutral-800 scroll-mt-20">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="text-2xl md:text-3xl font-bold text-white mb-6">Frequently asked questions</h2>
+      <div class="space-y-4">
+        {faqs.map((item) => (
+          <details class="bg-neutral-950 border border-neutral-800 rounded-xl p-5">
+            <summary class="font-semibold text-white cursor-pointer">{item.question}</summary>
+            <p class="text-slate-300 mt-3 leading-relaxed">{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Related tools -->
+  <section class="py-12 px-4 bg-neutral-950 border-t border-neutral-800">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-2xl md:text-3xl font-bold text-white mb-6">Keep practicing</h2>
+      <div class="grid md:grid-cols-3 gap-4">
+        <a href="/games/grammar/" class="block bg-neutral-900 hover:bg-neutral-900/80 border border-neutral-800 hover:border-emerald-600 rounded-xl p-5 transition-all group">
+          <h3 class="font-bold text-white mb-1 group-hover:text-emerald-400 transition-colors">Grammar Challenge</h3>
+          <p class="text-sm text-slate-400">60+ fill-in-the-blank questions, filter by CEFR level.</p>
+        </a>
+        <a href="/games/hangman/" class="block bg-neutral-900 hover:bg-neutral-900/80 border border-neutral-800 hover:border-emerald-600 rounded-xl p-5 transition-all group">
+          <h3 class="font-bold text-white mb-1 group-hover:text-emerald-400 transition-colors">Hangman</h3>
+          <p class="text-sm text-slate-400">Guess the word. Builds vocabulary with level-appropriate words.</p>
+        </a>
+        <a href="/games/idioms/" class="block bg-neutral-900 hover:bg-neutral-900/80 border border-neutral-800 hover:border-emerald-600 rounded-xl p-5 transition-all group">
+          <h3 class="font-bold text-white mb-1 group-hover:text-emerald-400 transition-colors">Idiom Match</h3>
+          <p class="text-sm text-slate-400">Memory game. Learn idioms that native speakers actually use.</p>
+        </a>
       </div>
     </div>
   </section>

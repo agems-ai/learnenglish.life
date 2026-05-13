@@ -13,7 +13,14 @@ const articleSchema = {
   "@type": "Article",
   "headline": pageTitle,
   "description": pageDescription,
-  "author": { "@type": "Organization", "name": "LearnEnglish.Life" },
+  "author": {
+    "@type": "Person",
+    "name": "Maxim Gilyadov",
+    "url": "https://learnenglish.life/authors/maxim-gilyadov/",
+    "jobTitle": "Founder & Editor-in-Chief",
+    "image": "https://learnenglish.life/authors/avatar-maxim-gilyadov.svg",
+    "worksFor": { "@type": "Organization", "name": "LearnEnglish.Life", "url": "https://learnenglish.life" }
+  },
   "datePublished": publishDate,
   "dateModified": publishDate,
   "publisher": { "@type": "Organization", "name": "LearnEnglish.Life", "url": "https://learnenglish.life" }

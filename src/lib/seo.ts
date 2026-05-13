@@ -14,13 +14,22 @@ export interface BreadcrumbItem {
   url: string;
 }
 
+export interface AuthorSchemaData {
+  name: string;
+  slug: string;
+  jobTitle?: string;
+  bio?: string;
+  image?: string;
+  sameAs?: string[];
+}
+
 export interface ArticleSchemaData {
   headline: string;
   description: string;
   publishedTime?: string;
   modifiedTime?: string;
   image?: string;
-  author?: string;
+  author?: string | AuthorSchemaData;
 }
 
 export interface ReviewSchemaData {
@@ -35,6 +44,7 @@ export interface ReviewSchemaData {
   applicationCategory?: string;
   publishedTime?: string;
   image?: string;
+  author?: string | AuthorSchemaData;
 }
 
 export interface FAQSchemaData {
@@ -103,18 +113,46 @@ export function buildBreadcrumbSchema(pathname: string): object {
 }
 
 /**
- * Build Organization schema (global, appears on every page)
+ * Build Organization schema (global, appears on every page).
+ *
+ * Includes legalName, founder, address and contact for AdSense / E-E-A-T trust.
+ * The publisher is the legal entity that owns the site, not the brand name.
  */
 export function buildOrganizationSchema(): object {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     'name': SITE_NAME,
+    'legalName': 'VANTIX DANIEL LTD',
+    'alternateName': 'LearnEnglish.Life by VANTIX DANIEL LTD',
     'url': SITE_URL,
     'logo': {
       '@type': 'ImageObject',
       'url': `${SITE_URL}/favicon.svg`
     },
+    'foundingDate': '2024',
+    'address': {
+      '@type': 'PostalAddress',
+      'streetAddress': '2810 N Church St, PMB 624109',
+      'addressLocality': 'Wilmington',
+      'addressRegion': 'DE',
+      'postalCode': '19802-4447',
+      'addressCountry': 'US'
+    },
+    'contactPoint': [
+      {
+        '@type': 'ContactPoint',
+        'contactType': 'customer support',
+        'email': 'hello@learnenglish.life',
+        'availableLanguage': ['English']
+      },
+      {
+        '@type': 'ContactPoint',
+        'contactType': 'editorial',
+        'email': 'corrections@learnenglish.life',
+        'availableLanguage': ['English']
+      }
+    ],
     'sameAs': [
       'https://www.facebook.com/profile.php?id=61574447922784',
       'https://www.instagram.com/learnenglish.life'
@@ -143,6 +181,28 @@ export function buildWebSiteSchema(): object {
 }
 
 /**
+ * Build a Person author node (or an Organization fallback) for use inside Article and Review schemas.
+ */
+export function buildAuthorNode(author?: string | AuthorSchemaData): object {
+  if (!author) {
+    return { '@type': 'Organization', name: SITE_NAME, url: SITE_URL };
+  }
+  if (typeof author === 'string') {
+    return { '@type': 'Organization', name: author, url: SITE_URL };
+  }
+  return {
+    '@type': 'Person',
+    name: author.name,
+    url: `${SITE_URL}/authors/${author.slug}/`,
+    ...(author.jobTitle && { jobTitle: author.jobTitle }),
+    ...(author.bio && { description: author.bio }),
+    ...(author.image && { image: `${SITE_URL}${author.image}` }),
+    ...(author.sameAs && author.sameAs.length > 0 && { sameAs: author.sameAs }),
+    worksFor: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+  };
+}
+
+/**
  * Build Article schema
  */
 export function buildArticleSchema(data: ArticleSchemaData, pathname: string): object {
@@ -154,13 +214,12 @@ export function buildArticleSchema(data: ArticleSchemaData, pathname: string): o
     'image': data.image ? `${SITE_URL}${data.image}` : `${SITE_URL}/og-default.png`,
     'datePublished': data.publishedTime || new Date().toISOString(),
     'dateModified': data.modifiedTime || data.publishedTime || new Date().toISOString(),
-    'author': {
-      '@type': 'Organization',
-      'name': data.author || SITE_NAME
-    },
+    'author': buildAuthorNode(data.author),
     'publisher': {
       '@type': 'Organization',
       'name': SITE_NAME,
+      'legalName': 'VANTIX DANIEL LTD',
+      'url': SITE_URL,
       'logo': {
         '@type': 'ImageObject',
         'url': `${SITE_URL}/favicon.svg`
@@ -207,10 +266,7 @@ export function buildReviewSchema(data: ReviewSchemaData): object {
         'reviewCount': String(data.reviewCount)
       }
     }),
-    'author': {
-      '@type': 'Organization',
-      'name': SITE_NAME
-    },
+    'author': buildAuthorNode(data.author),
     'datePublished': data.publishedTime || new Date().toISOString()
   };
 }

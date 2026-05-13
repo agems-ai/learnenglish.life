@@ -3,20 +3,33 @@ import Base from '../../layouts/Base.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import AdUnit from '../../components/AdUnit.astro';
+import AuthorByline from '../../components/AuthorByline.astro';
+import { getAuthor } from '../../data/authors';
+
+const authorSlug = 'maxim-gilyadov';
+const author = getAuthor(authorSlug);
 
 const title = "Why You Can't Speak English Yet (Even After Years of Study)";
 const description = "The real reason intermediate learners stall on speaking, even after years of grammar and vocabulary work, plus the one habit that breaks the silence.";
 const publishDate = "2026-04-11";
+const modifiedDate = "2026-05-09";
 
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": title,
   "description": description,
-  "author": { "@type": "Organization", "name": "LearnEnglish.Life" },
+  "author": {
+    "@type": "Person",
+    "name": author.name,
+    "url": `https://learnenglish.life/authors/${author.slug}/`,
+    "jobTitle": author.role,
+    "image": `https://learnenglish.life${author.photo}`,
+    "worksFor": { "@type": "Organization", "name": "LearnEnglish.Life", "url": "https://learnenglish.life" }
+  },
   "publisher": { "@type": "Organization", "name": "LearnEnglish.Life", "url": "https://learnenglish.life" },
   "datePublished": publishDate,
-  "dateModified": publishDate,
+  "dateModified": modifiedDate,
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://learnenglish.life/blog/why-you-cant-speak-english-yet/"
@@ -42,10 +55,8 @@ const articleSchema = {
         <p class="text-lg text-slate-300">
           You learn vocabulary. You drill grammar. You watch shows in English. You still freeze when you have to actually talk. Here is what the language research says, and the one fix that works.
         </p>
-        <div class="flex items-center gap-4 mt-6 text-sm text-slate-400">
-          <span>April 11, 2026</span>
-          <span>·</span>
-          <span>9 min read</span>
+        <div class="mt-6">
+          <AuthorByline authorSlug={authorSlug} publishedTime={publishDate} modifiedTime={modifiedDate} readingTime={9} variant="full" />
         </div>
       </div>
     </header>

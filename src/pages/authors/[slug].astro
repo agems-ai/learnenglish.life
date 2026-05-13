@@ -1,0 +1,144 @@
+---
+import Base from '@/layouts/Base.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import { AUTHOR_LIST, type Author } from '@/data/authors';
+
+export async function getStaticPaths() {
+  return AUTHOR_LIST.map(author => ({
+    params: { slug: author.slug },
+    props: { author },
+  }));
+}
+
+interface Props {
+  author: Author;
+}
+
+const { author } = Astro.props;
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: author.name,
+  url: `https://learnenglish.life/authors/${author.slug}/`,
+  jobTitle: author.role,
+  description: author.shortBio,
+  image: `https://learnenglish.life${author.photo}`,
+  email: `mailto:${author.email}`,
+  knowsAbout: author.expertise,
+  worksFor: {
+    '@type': 'Organization',
+    name: 'LearnEnglish.Life',
+    url: 'https://learnenglish.life',
+  },
+  ...(author.social.linkedin || author.social.twitter
+    ? { sameAs: [author.social.linkedin, author.social.twitter].filter(Boolean) }
+    : {}),
+};
+---
+
+<Base
+  title={`${author.name}, ${author.role} | LearnEnglish.Life`}
+  description={author.shortBio}
+>
+  <script type="application/ld+json" slot="structured-data" set:html={JSON.stringify(personSchema)} />
+
+  <Header />
+
+  <section class="bg-emerald-700 py-12">
+    <div class="max-w-4xl mx-auto px-4 flex flex-col sm:flex-row items-start gap-6">
+      <img
+        src={author.photo}
+        alt={author.name}
+        width="128"
+        height="128"
+        class="w-32 h-32 rounded-full object-cover border-4 border-emerald-300/40"
+      />
+      <div>
+        <nav class="text-sm text-emerald-100 mb-2" aria-label="Breadcrumb">
+          <a href="/" class="hover:underline">Home</a>
+          <span class="mx-1">/</span>
+          <a href="/authors/" class="hover:underline">Authors</a>
+          <span class="mx-1">/</span>
+          <span class="text-white">{author.name}</span>
+        </nav>
+        <h1 class="text-3xl md:text-4xl font-bold text-white mb-1">{author.name}</h1>
+        <div class="text-emerald-100 text-lg mb-3">{author.role}</div>
+        <div class="text-sm text-emerald-200">
+          {author.yearsExperience} years teaching English · joined LearnEnglish.Life {author.joinedYear}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12">
+    <div class="max-w-3xl mx-auto px-4 space-y-8">
+      <div>
+        <h2 class="text-2xl font-bold text-white mb-4">About {author.name.split(' ')[0]}</h2>
+        {author.longBio.split('\n\n').map(p => (
+          <p class="text-neutral-300 leading-relaxed mb-4">{p}</p>
+        ))}
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="p-6 bg-neutral-900/60 border border-neutral-800 rounded-xl">
+          <h3 class="text-lg font-bold text-white mb-3">Credentials</h3>
+          <ul class="space-y-2 text-neutral-300 text-sm">
+            {author.credentials.map(c => (
+              <li class="flex gap-2">
+                <span class="text-emerald-400">✓</span>
+                <span>{c}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="p-6 bg-neutral-900/60 border border-neutral-800 rounded-xl">
+          <h3 class="text-lg font-bold text-white mb-3">Areas of expertise</h3>
+          <ul class="space-y-2 text-neutral-300 text-sm">
+            {author.expertise.map(e => (
+              <li class="flex gap-2">
+                <span class="text-emerald-400">→</span>
+                <span>{e}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div class="p-6 bg-neutral-900/60 border border-neutral-800 rounded-xl">
+        <h3 class="text-lg font-bold text-white mb-3">Get in touch</h3>
+        <p class="text-neutral-300 text-sm mb-3">
+          Email {author.name.split(' ')[0]} directly for corrections, review requests, or questions
+          about the platforms in this desk.
+        </p>
+        <ul class="text-sm space-y-1">
+          <li>
+            <span class="text-neutral-400">Email:</span>{' '}
+            <a href={`mailto:${author.email}`} class="text-emerald-400 hover:underline">{author.email}</a>
+          </li>
+          {author.social.linkedin && (
+            <li>
+              <span class="text-neutral-400">LinkedIn:</span>{' '}
+              <a href={author.social.linkedin} rel="me noopener" class="text-emerald-400 hover:underline">
+                {author.social.linkedin.replace('https://www.linkedin.com/in/', '')}
+              </a>
+            </li>
+          )}
+        </ul>
+      </div>
+
+      <div class="p-6 bg-emerald-900/20 border border-emerald-700/40 rounded-xl">
+        <h3 class="text-lg font-bold text-white mb-2">How we test, in {author.name.split(' ')[0]}'s words</h3>
+        <p class="text-neutral-300 text-sm">
+          Our full process for opening accounts, booking lessons, comparing pricing pages and updating
+          stale data is documented in our
+          <a href="/editorial-standards/" class="text-emerald-400 hover:underline">editorial standards</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Base>

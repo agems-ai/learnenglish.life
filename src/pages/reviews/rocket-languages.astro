@@ -37,7 +37,14 @@ const reviewSchema = {
  "@type": "Review",
  "itemReviewed": { "@type": "SoftwareApplication", "name": "Rocket Languages", "applicationCategory": "EducationApplication" },
  "reviewRating": { "@type": "Rating", "ratingValue": "7.8", "bestRating": "10", "worstRating": "1" },
- "author": { "@type": "Organization", "name": "LearnEnglish.Life" },
+ "author": {
+    "@type": "Person",
+    "name": "Maxim Gilyadov",
+    "url": "https://learnenglish.life/authors/maxim-gilyadov/",
+    "jobTitle": "Founder & Editor-in-Chief",
+    "image": "https://learnenglish.life/authors/avatar-maxim-gilyadov.svg",
+    "worksFor": { "@type": "Organization", "name": "LearnEnglish.Life", "url": "https://learnenglish.life" }
+  },
  "datePublished": review.publishedTime
 };
 

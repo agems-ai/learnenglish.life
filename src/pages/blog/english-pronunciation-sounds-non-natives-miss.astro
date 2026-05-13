@@ -1,0 +1,222 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import AuthorByline from '../../components/AuthorByline.astro';
+import { getAuthor } from '../../data/authors';
+
+const authorSlug = 'maxim-gilyadov';
+const author = getAuthor(authorSlug);
+
+const title = "12 English Sounds Non-Native Speakers Get Wrong (and How to Fix Them)";
+const description = "The twelve English phonemes that most often give non-native speakers away, with mouth-position guidance, minimal pairs and a 5 minute daily drill that actually moves accent. Compiled with input from the certified tutors on the See Guru network.";
+const publishDate = "2026-04-25";
+const modifiedDate = "2026-05-09";
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": title,
+  "description": description,
+  "author": {
+    "@type": "Person",
+    "name": author.name,
+    "url": `https://learnenglish.life/authors/${author.slug}/`,
+    "jobTitle": author.role,
+    "image": `https://learnenglish.life${author.photo}`,
+    "worksFor": { "@type": "Organization", "name": "LearnEnglish.Life", "url": "https://learnenglish.life" }
+  },
+  "publisher": { "@type": "Organization", "name": "LearnEnglish.Life", "url": "https://learnenglish.life" },
+  "datePublished": publishDate,
+  "dateModified": modifiedDate,
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://learnenglish.life/blog/english-pronunciation-sounds-non-natives-miss/"
+  }
+};
+
+const sounds = [
+  {
+    ipa: '/θ/',
+    examples: 'think, three, both, mouth',
+    typicallyConfusedWith: '/s/, /t/ or /f/',
+    fix: 'Tongue tip lightly touches the upper teeth, just behind them. Air passes between tongue and teeth without vibrating the vocal cords. Hold a finger in front of your mouth and feel the airflow.',
+  },
+  {
+    ipa: '/ð/',
+    examples: 'this, that, mother, breathe',
+    typicallyConfusedWith: '/d/ or /z/',
+    fix: 'Same mouth position as /θ/, but with vocal cords vibrating. Place a hand on your throat and you should feel a buzz that you do not feel for /θ/.',
+  },
+  {
+    ipa: '/r/',
+    examples: 'red, very, around, far (American R)',
+    typicallyConfusedWith: 'A rolled or trilled r from your first language',
+    fix: 'In American English, the tongue does not touch anything. The tip curls back slightly and the sides touch the back upper teeth. Lips round a little. Practise saying "rrrr" while holding the tongue still and rounding the lips.',
+  },
+  {
+    ipa: '/l/ vs /r/',
+    examples: 'light vs right, glass vs grass, lock vs rock',
+    typicallyConfusedWith: 'Each other, especially for Japanese, Korean and some Chinese learners',
+    fix: 'For /l/ the tongue tip touches the ridge behind the upper teeth. For /r/ the tongue does not touch anything. Practise minimal pairs: lice/rice, lake/rake, light/right.',
+  },
+  {
+    ipa: '/v/ vs /w/',
+    examples: 'vest vs west, vine vs wine',
+    typicallyConfusedWith: 'Each other, especially for German, Russian, Hindi speakers',
+    fix: 'For /v/ the upper teeth touch the lower lip. For /w/ the lips round and the teeth do not touch the lip at all. Look in a mirror and check whether your teeth are touching.',
+  },
+  {
+    ipa: '/iː/ vs /ɪ/',
+    examples: 'sheep vs ship, beat vs bit, leave vs live',
+    typicallyConfusedWith: 'Each other, in almost every L1',
+    fix: 'The long /iː/ is tense, with the corners of the mouth pulled wide as if smiling. The short /ɪ/ is relaxed, jaw slightly more open, mouth not stretched. The difference is muscle tension, not just length.',
+  },
+  {
+    ipa: '/æ/',
+    examples: 'cat, bad, apple, hand',
+    typicallyConfusedWith: '/e/ or /ɑː/',
+    fix: 'Open the jaw wider than feels natural. Tongue is low and flat. The English /æ/ is more open than the equivalent vowel in most European languages.',
+  },
+  {
+    ipa: '/ʌ/',
+    examples: 'cup, run, but, love',
+    typicallyConfusedWith: '/ɑː/ or /ə/',
+    fix: 'A short, central, relaxed vowel. Mouth slightly open, tongue in neutral position. Many learners say "coop" instead of "cup". The /ʌ/ is shorter and more central than that.',
+  },
+  {
+    ipa: '/ə/ (schwa)',
+    examples: 'about, sofa, banana (the unstressed syllables)',
+    typicallyConfusedWith: 'A clear, full vowel',
+    fix: 'The schwa is the most common sound in English and the one most learners miss. In unstressed syllables, English collapses vowels to a quick, neutral "uh". Saying "ban-AH-na" instead of "buh-NAA-nuh" is what gives many learners away.',
+  },
+  {
+    ipa: 'Word stress',
+    examples: 'PHOtograph, phoTOgrapher, photoGRAPHic',
+    typicallyConfusedWith: 'Even stress on every syllable',
+    fix: 'English is a stress-timed language. The stressed syllable is loud, long and high; everything else is squashed and quick. Mark the stress on new vocabulary the day you learn it.',
+  },
+  {
+    ipa: 'Connected speech',
+    examples: '"What are you doing?" sounds like "Whaddya doin?"',
+    typicallyConfusedWith: 'Slow, fully separated words',
+    fix: 'Native speakers link words, drop sounds and reduce vowels. Trying to pronounce every word fully sounds slower, not clearer. Practise listening to the same sentence at normal speed and at slow speed and notice what gets dropped.',
+  },
+  {
+    ipa: 'Sentence intonation',
+    examples: 'Statement falls. Yes/no question rises. Wh-question falls.',
+    typicallyConfusedWith: 'Flat or first-language intonation patterns',
+    fix: 'English carries a lot of meaning in pitch movement. A flat delivery sounds bored or unsure. Listen to one minute of a podcast, then read the transcript out loud trying to copy the pitch contour, not just the words.',
+  },
+];
+---
+
+<Base title={title} description={description}>
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+  <Header />
+
+  <article class="bg-neutral-950">
+    <header class="bg-gradient-to-br from-emerald-950 via-neutral-950 to-teal-950 py-16 border-b border-slate-800">
+      <div class="max-w-3xl mx-auto px-4">
+        <nav class="text-sm text-slate-400 mb-4">
+          <a href="/" class="hover:text-emerald-400">Home</a>
+          <span class="mx-2">/</span>
+          <a href="/blog/" class="hover:text-emerald-400">Blog</a>
+          <span class="mx-2">/</span>
+          <span class="text-slate-300">Pronunciation</span>
+        </nav>
+        <span class="inline-block px-3 py-1 bg-emerald-900/40 border border-emerald-700 text-emerald-300 text-xs font-bold rounded-full mb-4">PRONUNCIATION</span>
+        <h1 class="text-3xl md:text-5xl font-bold text-white mb-4 leading-tight">{title}</h1>
+        <p class="text-lg text-slate-300">
+          A reference list compiled with the certified tutors on the See Guru network, with mouth-position guidance, minimal pairs and a daily drill you can do in the car.
+        </p>
+        <div class="mt-6">
+          <AuthorByline authorSlug={authorSlug} publishedTime={publishDate} modifiedTime={modifiedDate} readingTime={10} variant="full" />
+        </div>
+      </div>
+    </header>
+
+    <div class="max-w-3xl mx-auto px-4 py-12 text-slate-200 leading-relaxed">
+
+      <p class="text-xl text-slate-100 mb-6">
+        Most adult learners reach a plateau in pronunciation around B1 or B2 and never move past it. They are perfectly understandable, but a careful listener can place their first language inside ten seconds. That is fine for most jobs and most social settings; it is a problem for IELTS Speaking band 7+, for some customer-facing roles, and for anyone who simply wants to sound less like a tourist.
+      </p>
+
+      <p class="mb-6">
+        The good news: accent reduction does not require talent. It requires daily, deliberate practice on a small set of sounds, with awareness of where your tongue and lips are. The list below is the twelve sounds that the tutors we work with hear non-native speakers miss most often, in roughly the order they work on them with new students.
+      </p>
+
+      <h2 class="text-2xl font-bold text-white mt-10 mb-4">How to use this reference</h2>
+
+      <p class="mb-3">
+        Read through the list once. Note the three or four sounds that match your first language background, marked in the "typically confused with" column. Those are your priorities.
+      </p>
+
+      <p class="mb-6">
+        Then pick one sound and drill it for five minutes a day for two weeks. Use a recording of yourself, not just the mirror; ears lie about the sounds we make ourselves. After two weeks, move to the next sound. Trying to fix everything at once is the most common reason accent work fails.
+      </p>
+
+      {sounds.map((s, idx) => (
+        <section class="mb-8 p-6 border border-neutral-800 rounded-xl bg-neutral-900/40">
+          <div class="flex items-baseline gap-3 mb-3">
+            <span class="text-sm text-slate-400">{idx + 1}.</span>
+            <span class="text-2xl font-mono font-bold text-emerald-400">{s.ipa}</span>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-3 mb-4 text-sm">
+            <div>
+              <div class="text-xs uppercase text-slate-400 mb-1">Examples</div>
+              <div class="text-slate-200">{s.examples}</div>
+            </div>
+            <div>
+              <div class="text-xs uppercase text-slate-400 mb-1">Often confused with</div>
+              <div class="text-slate-200">{s.typicallyConfusedWith}</div>
+            </div>
+          </div>
+          <div>
+            <div class="text-xs uppercase text-slate-400 mb-1">How to fix it</div>
+            <p class="text-slate-200">{s.fix}</p>
+          </div>
+        </section>
+      ))}
+
+      <h2 class="text-2xl font-bold text-white mt-10 mb-4">A 5 minute daily drill that actually works</h2>
+
+      <p class="mb-3">
+        Pick one sound from the list above, the one your first-language pattern most often confuses. Find ten minimal pairs (sheep/ship, light/right, vine/wine and so on; a quick search returns lists of dozens for each sound). Record yourself reading each pair out loud, then listen back. The first time, you will hear yourself making the same sound for both words. That is the diagnosis. Now practise the contrast for five minutes a day for two weeks.
+      </p>
+
+      <p class="mb-3">
+        Add one minute of "shadowing" at the end. Find a 30 to 60 second clip of a native speaker (a podcast, a YouTube interview, a film clip) and try to speak along with them at the same speed and rhythm. Do not try to match the words perfectly; try to match the pitch contour and the timing. Shadowing trains the prosody of English, which is what makes most learners sound foreign even when their phonemes are correct.
+      </p>
+
+      <p class="mb-6">
+        Two weeks per sound. Twelve sounds. That is six months of work for a measurable change in your accent. Most learners give up at week three because the change feels too small to notice. Record yourself on day one and on day forty-five, and the difference is obvious.
+      </p>
+
+      <h2 class="text-2xl font-bold text-white mt-10 mb-4">Why this works better than a pronunciation app</h2>
+
+      <p class="mb-3">
+        Pronunciation apps that score your speech against a recording are useful for one thing: telling you whether the sound you produced is close enough to the target. They do not tell you why you are missing it, what your mouth is doing wrong, or what to change. That is the job of a teacher or, failing that, a structured reference like this one.
+      </p>
+
+      <p class="mb-3">
+        If you can afford one or two sessions with an accent coach to diagnose your problem sounds, the rest of the work is repetition and you can do it alone. If you cannot, this list plus a recording app on your phone gets you most of the way.
+      </p>
+
+      <h2 class="text-2xl font-bold text-white mt-10 mb-4">Sources and further reading</h2>
+
+      <ul class="list-disc list-inside space-y-2 mb-8 text-slate-300">
+        <li>Peter Roach, "English Phonetics and Phonology: A Practical Course", Cambridge University Press, 5th edition, 2023.</li>
+        <li>Ann Baker, "Ship or Sheep? An Intermediate Pronunciation Course", Cambridge University Press, the standard reference for minimal-pair drilling.</li>
+        <li>Adrian Underhill, "Sound Foundations: Learning and Teaching Pronunciation", Macmillan, the source of the phonemic chart used in most CELTA courses.</li>
+        <li>The University of Iowa's "Sounds of Speech" interactive phonetics website, free, with mouth diagrams for every English phoneme.</li>
+      </ul>
+
+      <p class="text-sm text-slate-400 italic mb-6">
+        This article contains no affiliate links and no platform recommendations. It is a teaching reference written and maintained by the editorial team.
+      </p>
+    </div>
+  </article>
+
+  <Footer />
+</Base>

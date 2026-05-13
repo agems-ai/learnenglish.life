@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { AUTHOR_LIST } from '../data/authors';
 
 const SITE_URL = 'https://learnenglish.life';
 
@@ -69,9 +70,13 @@ function defaultPriority(url: string): { priority: string; changefreq: string } 
 function generateXML(): string {
   const today = new Date().toISOString().split('T')[0];
 
-  const urls = Object.keys(allPages)
-    .map(pathToUrl)
-    .filter((u): u is string => u !== null)
+  // Author detail pages (dynamic route, not picked up by the glob filter above).
+  const authorUrls = AUTHOR_LIST.map(a => `/authors/${a.slug}`);
+
+  const urls = [
+      ...Object.keys(allPages).map(pathToUrl).filter((u): u is string => u !== null),
+      ...authorUrls,
+    ]
     // dedupe and sort for stable output
     .filter((u, i, arr) => arr.indexOf(u) === i)
     .sort()

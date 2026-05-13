@@ -1,0 +1,91 @@
+---
+/**
+ * Byline used at the top of reviews, guides and blog posts.
+ *
+ * Placing a real, named human under the headline is the single biggest E-E-A-T
+ * signal Google looks for on affiliate-style sites. Every content page should
+ * render this once, near the H1.
+ */
+import { getAuthor } from '@/data/authors';
+import { formatDate } from '@/lib/utils';
+
+interface Props {
+  authorSlug: string;
+  publishedTime: string;
+  modifiedTime?: string;
+  readingTime?: number;
+  variant?: 'full' | 'compact';
+}
+
+const {
+  authorSlug,
+  publishedTime,
+  modifiedTime,
+  readingTime,
+  variant = 'full',
+} = Astro.props;
+
+const author = getAuthor(authorSlug);
+const showUpdated = modifiedTime && modifiedTime !== publishedTime;
+---
+
+{variant === 'compact' ? (
+  <div class="flex items-center gap-3 text-sm text-neutral-400">
+    <img
+      src={author.photo}
+      alt={author.name}
+      width="32"
+      height="32"
+      class="w-8 h-8 rounded-full object-cover border border-neutral-700"
+      loading="lazy"
+    />
+    <span>
+      By <a href={`/authors/${author.slug}/`} class="text-emerald-400 hover:underline font-medium">{author.name}</a>
+      <span class="text-neutral-500"> · </span>
+      <time datetime={publishedTime}>{formatDate(publishedTime)}</time>
+      {showUpdated && (
+        <>
+          <span class="text-neutral-500"> · </span>
+          <span>Updated <time datetime={modifiedTime}>{formatDate(modifiedTime)}</time></span>
+        </>
+      )}
+    </span>
+  </div>
+) : (
+  <div class="flex flex-col sm:flex-row sm:items-center gap-4 p-4 rounded-xl bg-neutral-900/60 border border-neutral-800">
+    <a href={`/authors/${author.slug}/`} class="shrink-0">
+      <img
+        src={author.photo}
+        alt={author.name}
+        width="56"
+        height="56"
+        class="w-14 h-14 rounded-full object-cover border border-neutral-700"
+        loading="lazy"
+      />
+    </a>
+    <div class="flex-1 min-w-0">
+      <div class="text-sm text-neutral-400">Reviewed and written by</div>
+      <div class="font-semibold text-white">
+        <a href={`/authors/${author.slug}/`} class="hover:text-emerald-400">{author.name}</a>
+      </div>
+      <div class="text-sm text-neutral-400">{author.role}</div>
+      <div class="text-xs text-neutral-500 mt-1">
+        <time datetime={publishedTime}>Published {formatDate(publishedTime)}</time>
+        {showUpdated && (
+          <>
+            <span class="mx-1">·</span>
+            <time datetime={modifiedTime}>Updated {formatDate(modifiedTime)}</time>
+          </>
+        )}
+        {readingTime && (
+          <>
+            <span class="mx-1">·</span>
+            <span>{readingTime} min read</span>
+          </>
+        )}
+        <span class="mx-1">·</span>
+        <a href="/editorial-standards/" class="text-neutral-400 hover:text-emerald-400 underline">Editorial standards</a>
+      </div>
+    </div>
+  </div>
+)}

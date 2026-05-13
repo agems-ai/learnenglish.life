@@ -1,0 +1,67 @@
+---
+import Base from '@/layouts/Base.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import { AUTHOR_LIST } from '@/data/authors';
+---
+
+<Base
+  title="Editorial Team & Authors | LearnEnglish.Life"
+  description="Meet the editorial team behind LearnEnglish.Life. Certified ESL teachers and applied linguists who personally test every platform we cover."
+>
+  <Header />
+
+  <section class="bg-emerald-700 py-12">
+    <div class="max-w-4xl mx-auto px-4">
+      <h1 class="text-3xl md:text-4xl font-bold text-white mb-2">Our Editorial Team</h1>
+      <p class="text-emerald-100 text-lg">
+        Every review and guide on LearnEnglish.Life is signed by a named human with classroom or
+        platform-testing experience. No anonymous "we", no rented bylines.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-12">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="grid md:grid-cols-3 gap-6">
+        {AUTHOR_LIST.map(author => (
+          <a
+            href={`/authors/${author.slug}/`}
+            class="block bg-neutral-900/60 border border-neutral-800 hover:border-emerald-600/60 rounded-xl p-6 transition-colors"
+          >
+            <img
+              src={author.photo}
+              alt={author.name}
+              width="96"
+              height="96"
+              class="w-24 h-24 rounded-full object-cover border border-neutral-700 mb-4"
+              loading="lazy"
+            />
+            <h2 class="text-xl font-bold text-white mb-1">{author.name}</h2>
+            <div class="text-sm text-emerald-400 font-medium mb-3">{author.role}</div>
+            <p class="text-sm text-neutral-300 leading-relaxed mb-4">{author.shortBio}</p>
+            <div class="text-xs text-neutral-500">
+              {author.yearsExperience} years teaching · joined {author.joinedYear}
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <div class="mt-12 p-6 bg-neutral-900/60 border border-neutral-800 rounded-xl">
+        <h2 class="text-xl font-bold text-white mb-3">How we work</h2>
+        <p class="text-neutral-300 leading-relaxed mb-3">
+          Each author owns a desk: tutoring marketplaces, self-study apps, or exam prep and Business English.
+          Every review on the site is signed by the person who actually opened the account, paid for the
+          subscription or trial, and sat through the lessons.
+        </p>
+        <p class="text-neutral-300 leading-relaxed">
+          For a step-by-step look at the testing process, including how we score platforms and
+          when we go back to update a review, read our
+          <a href="/editorial-standards/" class="text-emerald-400 hover:underline">editorial standards</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Base>

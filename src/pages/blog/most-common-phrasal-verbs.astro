@@ -1,0 +1,206 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import AuthorByline from '../../components/AuthorByline.astro';
+import { getAuthor } from '../../data/authors';
+
+const authorSlug = 'mykhailo-l';
+const author = getAuthor(authorSlug);
+
+const title = "The 50 Most Useful English Phrasal Verbs (with Real Sentences)";
+const description = "A teacher-curated reference list of the 50 phrasal verbs that show up most often in everyday spoken English, with separable / inseparable notes and at least one real sentence for each.";
+const publishDate = "2026-04-29";
+const modifiedDate = "2026-05-09";
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": title,
+  "description": description,
+  "author": {
+    "@type": "Person",
+    "name": author.name,
+    "url": `https://learnenglish.life/authors/${author.slug}/`,
+    "jobTitle": author.role,
+    "image": `https://learnenglish.life${author.photo}`,
+    "worksFor": { "@type": "Organization", "name": "LearnEnglish.Life", "url": "https://learnenglish.life" }
+  },
+  "publisher": { "@type": "Organization", "name": "LearnEnglish.Life", "url": "https://learnenglish.life" },
+  "datePublished": publishDate,
+  "dateModified": modifiedDate,
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://learnenglish.life/blog/most-common-phrasal-verbs/"
+  }
+};
+
+const phrasalVerbs = [
+  { pv: 'pick up', meaning: 'collect, fetch, learn casually', type: 'separable', example: 'Can you pick the kids up after school? She picked up French in three months.' },
+  { pv: 'put off', meaning: 'postpone', type: 'separable', example: 'I keep putting off this dentist appointment.' },
+  { pv: 'turn up', meaning: 'arrive, increase volume', type: 'inseparable / separable', example: 'He turned up two hours late. Can you turn the music up?' },
+  { pv: 'turn down', meaning: 'refuse, lower volume', type: 'separable', example: 'They turned down my offer. Please turn the heater down.' },
+  { pv: 'get up', meaning: 'rise from bed', type: 'inseparable', example: 'I get up at six on workdays.' },
+  { pv: 'get on', meaning: 'have a good relationship, board (UK)', type: 'inseparable', example: 'I get on really well with my new colleague.' },
+  { pv: 'get off', meaning: 'leave a vehicle', type: 'inseparable', example: 'Get off at the next stop.' },
+  { pv: 'get over', meaning: 'recover from', type: 'inseparable', example: 'It took me two weeks to get over the flu.' },
+  { pv: 'get along (with)', meaning: 'have a friendly relationship', type: 'inseparable', example: 'Do you get along with your boss?' },
+  { pv: 'look after', meaning: 'take care of', type: 'inseparable', example: 'Could you look after my dog this weekend?' },
+  { pv: 'look for', meaning: 'search for', type: 'inseparable', example: 'I am looking for my keys.' },
+  { pv: 'look forward to', meaning: 'anticipate with pleasure', type: 'inseparable, takes -ing', example: 'I am looking forward to seeing you.' },
+  { pv: 'look up', meaning: 'search a reference (dictionary, etc)', type: 'separable', example: 'Look this word up in the dictionary.' },
+  { pv: 'figure out', meaning: 'understand, solve', type: 'separable', example: 'I cannot figure out how this app works.' },
+  { pv: 'find out', meaning: 'discover information', type: 'separable', example: 'I just found out we have a meeting at 4.' },
+  { pv: 'work out', meaning: 'exercise, calculate, end well', type: 'separable', example: 'She works out three times a week. It worked out fine in the end.' },
+  { pv: 'come up with', meaning: 'invent, think of', type: 'inseparable', example: 'He came up with a great idea.' },
+  { pv: 'come across', meaning: 'meet or find by chance, give an impression', type: 'inseparable', example: 'I came across an old photo. He comes across as quite shy.' },
+  { pv: 'come back', meaning: 'return', type: 'inseparable', example: 'Come back when you are ready.' },
+  { pv: 'come over', meaning: 'visit someone at their place', type: 'inseparable', example: 'Come over for dinner on Friday.' },
+  { pv: 'go on', meaning: 'continue, happen', type: 'inseparable', example: 'What is going on here?' },
+  { pv: 'go through', meaning: 'experience, examine', type: 'inseparable', example: 'She is going through a hard time. Can you go through this report?' },
+  { pv: 'go off', meaning: 'explode, ring (alarm), spoil (food)', type: 'inseparable', example: 'My alarm went off at five. The milk has gone off.' },
+  { pv: 'give up', meaning: 'quit, stop trying', type: 'separable', example: 'He gave up smoking last year.' },
+  { pv: 'give back', meaning: 'return something', type: 'separable', example: 'Give me my phone back.' },
+  { pv: 'take off', meaning: 'remove, depart (aircraft), become successful', type: 'separable / inseparable', example: 'Take your shoes off. The plane took off on time. The new product really took off.' },
+  { pv: 'take over', meaning: 'assume control', type: 'separable', example: 'A new manager is taking over next month.' },
+  { pv: 'take after', meaning: 'resemble (a relative)', type: 'inseparable', example: 'He takes after his father.' },
+  { pv: 'take up', meaning: 'start a new activity, occupy time/space', type: 'separable', example: 'I took up running last year. This sofa takes up too much space.' },
+  { pv: 'set up', meaning: 'establish, arrange', type: 'separable', example: 'They set up the company in 2019.' },
+  { pv: 'put up with', meaning: 'tolerate', type: 'inseparable', example: 'I cannot put up with this noise any longer.' },
+  { pv: 'put on', meaning: 'wear, gain (weight)', type: 'separable', example: 'Put on a coat, it is cold. He put on five kilos over winter.' },
+  { pv: 'put away', meaning: 'return to its place', type: 'separable', example: 'Please put your toys away.' },
+  { pv: 'run out (of)', meaning: 'exhaust supply', type: 'inseparable', example: 'We have run out of milk.' },
+  { pv: 'run into', meaning: 'meet by chance, encounter (problem)', type: 'inseparable', example: 'I ran into my old teacher at the supermarket. We ran into a few problems.' },
+  { pv: 'break down', meaning: 'stop working (machine), lose control emotionally', type: 'inseparable', example: 'My car broke down on the motorway.' },
+  { pv: 'break up', meaning: 'end a relationship, separate', type: 'inseparable / separable', example: 'They broke up last summer.' },
+  { pv: 'break in', meaning: 'enter illegally', type: 'inseparable', example: 'Someone broke in last night.' },
+  { pv: 'turn out', meaning: 'happen in the end, prove to be', type: 'inseparable', example: 'It turned out to be a great evening.' },
+  { pv: 'turn into', meaning: 'transform into', type: 'inseparable', example: 'The caterpillar turns into a butterfly.' },
+  { pv: 'show up', meaning: 'arrive (often unexpectedly)', type: 'inseparable', example: 'He showed up at midnight without warning.' },
+  { pv: 'hang out', meaning: 'spend time casually', type: 'inseparable', example: 'We hung out at the beach all afternoon.' },
+  { pv: 'hang on', meaning: 'wait, hold tightly', type: 'inseparable', example: 'Hang on a second.' },
+  { pv: 'fill in / fill out', meaning: 'complete (a form)', type: 'separable', example: 'Please fill in this form.' },
+  { pv: 'sign up (for)', meaning: 'register, enrol', type: 'inseparable', example: 'I signed up for a yoga class.' },
+  { pv: 'check in', meaning: 'register on arrival', type: 'inseparable', example: 'We checked in at the hotel at 3.' },
+  { pv: 'check out', meaning: 'leave a hotel, look at, investigate', type: 'separable / inseparable', example: 'Check out at 11. Check out this video.' },
+  { pv: 'cut down (on)', meaning: 'reduce', type: 'inseparable', example: 'I am trying to cut down on sugar.' },
+  { pv: 'bring up', meaning: 'mention, raise (a child)', type: 'separable', example: 'Do not bring that up at dinner. They were brought up in Spain.' },
+  { pv: 'make up', meaning: 'invent (a story), reconcile, constitute', type: 'separable', example: 'He made up an excuse. They argued but made up by morning. Women make up half the team.' },
+];
+---
+
+<Base title={title} description={description}>
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+  <Header />
+
+  <article class="bg-neutral-950">
+    <header class="bg-gradient-to-br from-emerald-950 via-neutral-950 to-teal-950 py-16 border-b border-slate-800">
+      <div class="max-w-4xl mx-auto px-4">
+        <nav class="text-sm text-slate-400 mb-4">
+          <a href="/" class="hover:text-emerald-400">Home</a>
+          <span class="mx-2">/</span>
+          <a href="/blog/" class="hover:text-emerald-400">Blog</a>
+          <span class="mx-2">/</span>
+          <span class="text-slate-300">Phrasal Verbs</span>
+        </nav>
+        <span class="inline-block px-3 py-1 bg-emerald-900/40 border border-emerald-700 text-emerald-300 text-xs font-bold rounded-full mb-4">VOCABULARY REFERENCE</span>
+        <h1 class="text-3xl md:text-5xl font-bold text-white mb-4 leading-tight">{title}</h1>
+        <p class="text-lg text-slate-300">
+          A no-affiliate reference list of the phrasal verbs that show up most in everyday spoken English. Separable / inseparable notes included so you do not put the object in the wrong place.
+        </p>
+        <div class="mt-6">
+          <AuthorByline authorSlug={authorSlug} publishedTime={publishDate} modifiedTime={modifiedDate} readingTime={12} variant="full" />
+        </div>
+      </div>
+    </header>
+
+    <div class="max-w-4xl mx-auto px-4 py-12 text-slate-200 leading-relaxed">
+
+      <p class="text-xl text-slate-100 mb-6">
+        Phrasal verbs are the part of English that adult learners hate most and that native speakers use most. There are roughly 5,000 phrasal verbs in modern English, but the top 50 cover the vast majority of what you actually hear in everyday conversation.
+      </p>
+
+      <p class="mb-6">
+        This list is curated from the spoken English component of the British National Corpus and the Corpus of Contemporary American English, cross-checked against teaching notes from the tutors on the See Guru network. Every entry includes at least one full sentence so you can see the verb in context, plus a separable / inseparable note so you know whether the object can go between the verb and the particle.
+      </p>
+
+      <h2 class="text-2xl font-bold text-white mt-10 mb-4">Quick refresher: separable vs inseparable</h2>
+
+      <p class="mb-3">
+        A <strong>separable</strong> phrasal verb lets the object sit between the verb and the particle. "Turn the lights off" or "Turn off the lights", both work. With pronouns the object <em>must</em> sit in the middle: "Turn them off", never "Turn off them".
+      </p>
+
+      <p class="mb-3">
+        An <strong>inseparable</strong> phrasal verb keeps the verb and particle together. "Look after the children" works. "Look the children after" does not.
+      </p>
+
+      <p class="mb-6">
+        A few common ones (take off, turn up, check out) work both ways depending on meaning. The list below flags those.
+      </p>
+
+      <h2 class="text-2xl font-bold text-white mt-10 mb-4">The 50 most useful phrasal verbs</h2>
+
+      <div class="overflow-x-auto -mx-4 sm:mx-0">
+        <table class="w-full text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-neutral-700 bg-neutral-900/60 text-white">
+              <th class="text-left p-3 font-semibold">Phrasal verb</th>
+              <th class="text-left p-3 font-semibold">Meaning</th>
+              <th class="text-left p-3 font-semibold hidden md:table-cell">Type</th>
+              <th class="text-left p-3 font-semibold">Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            {phrasalVerbs.map((v, i) => (
+              <tr class={`border-b border-neutral-800 ${i % 2 === 0 ? 'bg-neutral-900/20' : ''}`}>
+                <td class="p-3 font-mono text-emerald-400 align-top whitespace-nowrap">{v.pv}</td>
+                <td class="p-3 text-slate-200 align-top">{v.meaning}</td>
+                <td class="p-3 text-slate-400 align-top hidden md:table-cell">{v.type}</td>
+                <td class="p-3 text-slate-300 italic align-top">{v.example}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="text-2xl font-bold text-white mt-12 mb-4">How to actually learn these</h2>
+
+      <p class="mb-3">
+        Reading a list once and moving on does almost nothing for retention. The fastest way to internalise phrasal verbs is to use the same five each day in your own sentences for a week, then move to the next five.
+      </p>
+
+      <p class="mb-3">
+        Three things make this stick:
+      </p>
+
+      <ol class="list-decimal list-inside space-y-2 mb-6 ml-2">
+        <li><strong>Make personal sentences.</strong> "I always put off doing my taxes" beats "She put off the meeting" because the personal version touches your real life and is easier to recall.</li>
+        <li><strong>Say them out loud.</strong> Phrasal verbs live in spoken English. Reading them silently is half the work.</li>
+        <li><strong>Use them in conversation within 48 hours.</strong> If you do not, they decay fast. A tutor session, a language exchange, a voice message to a friend, all work.</li>
+      </ol>
+
+      <h2 class="text-2xl font-bold text-white mt-10 mb-4">Common mistakes</h2>
+
+      <ul class="list-disc list-inside space-y-2 mb-6 ml-2">
+        <li><strong>Putting the pronoun in the wrong place.</strong> "Turn off it" is wrong; "Turn it off" is right. Pronouns always go in the middle of separable phrasal verbs.</li>
+        <li><strong>Using the literal verb when a phrasal verb is more natural.</strong> "I will return your book" is grammatical, "I will give your book back" is what a native speaker actually says in casual conversation.</li>
+        <li><strong>Avoiding phrasal verbs in writing.</strong> Formal academic writing prefers single-word verbs ("postpone" over "put off"), but business emails, blogs and most professional writing use phrasal verbs naturally. Avoiding them entirely makes your English sound stilted.</li>
+      </ul>
+
+      <h2 class="text-2xl font-bold text-white mt-10 mb-4">Sources</h2>
+
+      <ul class="list-disc list-inside space-y-2 mb-8 text-slate-300">
+        <li>British National Corpus, spoken English subset.</li>
+        <li>Corpus of Contemporary American English, Mark Davies, Brigham Young University.</li>
+        <li>Cambridge Phrasal Verbs Dictionary, 2nd edition, Cambridge University Press.</li>
+        <li>Macmillan Phrasal Verbs Plus, Michael Rundell.</li>
+      </ul>
+
+      <p class="text-sm text-slate-400 italic mb-6">
+        This article contains no affiliate links. It is a vocabulary reference maintained by the editorial team and updated when usage patterns shift.
+      </p>
+    </div>
+  </article>
+
+  <Footer />
+</Base>

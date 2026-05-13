@@ -3,20 +3,33 @@ import Base from '../../layouts/Base.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import AdUnit from '../../components/AdUnit.astro';
+import AuthorByline from '../../components/AuthorByline.astro';
+import { getAuthor } from '../../data/authors';
+
+const authorSlug = 'maxim-gilyadov';
+const author = getAuthor(authorSlug);
 
 const title = "5 Mistakes That Quietly Kill Your English Progress";
 const description = "The five quiet habits that hold most adult English learners back, and the small changes that fix them. Honest, no fluff, no shopping list of apps.";
 const publishDate = "2026-04-11";
+const modifiedDate = "2026-05-09";
 
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": title,
   "description": description,
-  "author": { "@type": "Organization", "name": "LearnEnglish.Life" },
+  "author": {
+    "@type": "Person",
+    "name": author.name,
+    "url": `https://learnenglish.life/authors/${author.slug}/`,
+    "jobTitle": author.role,
+    "image": `https://learnenglish.life${author.photo}`,
+    "worksFor": { "@type": "Organization", "name": "LearnEnglish.Life", "url": "https://learnenglish.life" }
+  },
   "publisher": { "@type": "Organization", "name": "LearnEnglish.Life", "url": "https://learnenglish.life" },
   "datePublished": publishDate,
-  "dateModified": publishDate,
+  "dateModified": modifiedDate,
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://learnenglish.life/blog/5-mistakes-killing-your-english-progress/"
@@ -42,10 +55,8 @@ const articleSchema = {
         <p class="text-lg text-slate-300">
           Most learners do not stall because they lack motivation. They stall because of five small habits nobody warned them about.
         </p>
-        <div class="flex items-center gap-4 mt-6 text-sm text-slate-400">
-          <span>April 11, 2026</span>
-          <span>·</span>
-          <span>8 min read</span>
+        <div class="mt-6">
+          <AuthorByline authorSlug={authorSlug} publishedTime={publishDate} modifiedTime={modifiedDate} readingTime={8} variant="full" />
         </div>
       </div>
     </header>

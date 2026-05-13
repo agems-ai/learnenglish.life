@@ -8,8 +8,10 @@ import PricingTable from '@/components/PricingTable.astro';
 import LeadMagnet from '@/components/LeadMagnet.astro';
 import RelatedReviews from '@/components/RelatedReviews.astro';
 import UserReviews from '@/components/UserReviews.astro';
+import AuthorByline from '@/components/AuthorByline.astro';
 import { formatDate, calculateReadingTime } from '@/lib/utils';
 import { generateSchemaMarkup } from '@/lib/seo';
+import { getAuthor } from '@/data/authors';
 
 interface Props {
   title: string;
@@ -27,6 +29,7 @@ interface Props {
   modifiedTime?: string;
   relatedReviews?: Array<{ title: string; slug: string; rating: number; image?: string }>;
   platformLogo?: string;
+  authorSlug?: string;
 }
 
 const {
@@ -45,8 +48,10 @@ const {
   modifiedTime,
   relatedReviews = [],
   platformLogo,
+  authorSlug = 'maxim-gilyadov',
 } = Astro.props;
 
+const author = getAuthor(authorSlug);
 const readingTime = calculateReadingTime(description);
 const schemaMarkup = generateSchemaMarkup({
   type: 'Review',
@@ -60,10 +65,19 @@ const schemaMarkup = generateSchemaMarkup({
       name: title,
     },
     author: {
-      '@type': 'Organization',
-      name: 'LearnEnglish.Life',
+      '@type': 'Person',
+      name: author.name,
+      url: `https://learnenglish.life/authors/${author.slug}/`,
+      jobTitle: author.role,
+      image: `https://learnenglish.life${author.photo}`,
+      worksFor: {
+        '@type': 'Organization',
+        name: 'LearnEnglish.Life',
+        url: 'https://learnenglish.life',
+      },
     },
     datePublished: publishedTime,
+    dateModified: modifiedTime || publishedTime,
   },
 });
 ---
@@ -107,6 +121,14 @@ const schemaMarkup = generateSchemaMarkup({
                 {formatDate(publishedTime)} · {readingTime} min read
               </span>
             </div>
+
+            <AuthorByline
+              authorSlug={authorSlug}
+              publishedTime={publishedTime}
+              modifiedTime={modifiedTime}
+              readingTime={readingTime}
+              variant="full"
+            />
 
             <p class="text-lg text-neutral-300 leading-relaxed">
               {description}

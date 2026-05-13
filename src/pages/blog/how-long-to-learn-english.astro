@@ -3,10 +3,16 @@ import Base from '../../layouts/Base.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import AdUnit from '../../components/AdUnit.astro';
+import AuthorByline from '../../components/AuthorByline.astro';
+import { getAuthor } from '../../data/authors';
+
+const authorSlug = 'maxim-gilyadov';
+const author = getAuthor(authorSlug);
 
 const title = "How Long Does It Really Take to Learn English? A Reality Check";
 const description = "Honest answer with real CEFR study hours per level, why some learners get fluent in 6 months and others stall, and the fastest path from A1 to B2.";
 const publishDate = "2026-04-11";
+const modifiedDate = "2026-05-09";
 
 const articleSchema = {
  "@context": "https://schema.org",
@@ -14,8 +20,12 @@ const articleSchema = {
  "headline": title,
  "description": description,
  "author": {
- "@type": "Organization",
- "name": "LearnEnglish.Life"
+ "@type": "Person",
+ "name": author.name,
+ "url": `https://learnenglish.life/authors/${author.slug}/`,
+ "jobTitle": author.role,
+ "image": `https://learnenglish.life${author.photo}`,
+ "worksFor": { "@type": "Organization", "name": "LearnEnglish.Life", "url": "https://learnenglish.life" }
  },
  "publisher": {
  "@type": "Organization",
@@ -23,7 +33,7 @@ const articleSchema = {
  "url": "https://learnenglish.life"
  },
  "datePublished": publishDate,
- "dateModified": publishDate,
+ "dateModified": modifiedDate,
  "mainEntityOfPage": {
  "@type": "WebPage",
  "@id": "https://learnenglish.life/blog/how-long-to-learn-english/"
@@ -59,10 +69,8 @@ const cefrHours = [
  </h1>
  <p class="text-lg text-slate-300">The honest answer most courses won't give you, with real numbers from the Council of Europe and a step by step path that actually works.
  </p>
- <div class="flex items-center gap-4 mt-6 text-sm text-slate-400">
- <span>April 11, 2026</span>
- <span>•</span>
- <span>9 min read</span>
+ <div class="mt-6">
+ <AuthorByline authorSlug={authorSlug} publishedTime={publishDate} modifiedTime={modifiedDate} readingTime={9} variant="full" />
  </div>
  </div>
  </header>

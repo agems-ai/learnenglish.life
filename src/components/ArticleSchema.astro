@@ -1,13 +1,21 @@
 ---
 /**
  * Article Schema Component
- * Adds Article structured data to review and guide pages
+ *
+ * Adds Article structured data to review and guide pages. When `authorSlug`
+ * is supplied, the byline is emitted as a Person node pointing back to
+ * /authors/<slug>/, which is the E-E-A-T signal Google looks for on
+ * affiliate-style sites. Without it the schema falls back to an Organization
+ * author so legacy pages still validate.
  */
+import { getAuthor } from '@/data/authors';
+
 interface Props {
   title: string;
   description: string;
   publishedTime?: string;
   modifiedTime?: string;
+  authorSlug?: string;
   author?: string;
   image?: string;
 }
@@ -17,11 +25,34 @@ const {
   description,
   publishedTime = new Date().toISOString(),
   modifiedTime,
+  authorSlug,
   author = 'LearnEnglish.Life',
   image = '/og-default.png'
 } = Astro.props;
 
 const siteUrl = 'https://learnenglish.life';
+
+const authorNode = authorSlug
+  ? (() => {
+      const a = getAuthor(authorSlug);
+      return {
+        '@type': 'Person',
+        name: a.name,
+        url: `${siteUrl}/authors/${a.slug}/`,
+        jobTitle: a.role,
+        description: a.shortBio,
+        image: `${siteUrl}${a.photo}`,
+        ...(a.social.linkedin || a.social.twitter
+          ? { sameAs: [a.social.linkedin, a.social.twitter].filter(Boolean) }
+          : {}),
+        worksFor: { '@type': 'Organization', name: 'LearnEnglish.Life', url: siteUrl },
+      };
+    })()
+  : {
+      '@type': 'Organization',
+      name: author,
+      url: siteUrl,
+    };
 
 const articleSchema = {
   "@context": "https://schema.org",
@@ -31,13 +62,12 @@ const articleSchema = {
   "image": `${siteUrl}${image}`,
   "datePublished": publishedTime,
   "dateModified": modifiedTime || publishedTime,
-  "author": {
-    "@type": "Organization",
-    "name": author
-  },
+  "author": authorNode,
   "publisher": {
     "@type": "Organization",
     "name": "LearnEnglish.Life",
+    "legalName": "VANTIX DANIEL LTD",
+    "url": siteUrl,
     "logo": {
       "@type": "ImageObject",
       "url": `${siteUrl}/favicon.svg`

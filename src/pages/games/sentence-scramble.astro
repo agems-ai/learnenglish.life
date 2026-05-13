@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import SentenceScramble from '../../components/games/SentenceScramble';
+import AdUnit from '../../components/AdUnit.astro';
+
+const structuredData = {
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Sentence Scramble",
+ "description": "Rebuild shuffled English sentences by tapping words in the right order. Three CEFR bands, instant feedback.",
+ "url": "https://learnenglish.life/games/sentence-scramble/",
+ "applicationCategory": "EducationalGame",
+ "operatingSystem": "Web Browser",
+ "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+};
+---
+
+<Base
+ title="Sentence Scramble | LearnEnglish.Life"
+ description="Rebuild shuffled English sentences by tapping words in the right order. Three CEFR bands, instant feedback. Free, no signup."
+ canonicalUrl="https://learnenglish.life/games/sentence-scramble/"
+ type="website"
+>
+ <Fragment slot="structured-data">
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+ </Fragment>
+
+ <Header />
+
+ <section class="bg-gradient-to-b from-blue-900/20 to-neutral-950 py-8 px-4">
+  <div class="max-w-6xl mx-auto">
+   <div class="flex items-center gap-2 text-sm text-blue-400 mb-4">
+    <a href="/games/" class="hover:text-white transition-colors">Games</a>
+    <span>/</span>
+    <span>Sentence Scramble</span>
+   </div>
+   <h1 class="text-3xl md:text-4xl font-bold text-white mb-2">Sentence Scramble</h1>
+   <p class="text-neutral-300">Words are shuffled. Click them in the correct order to rebuild the sentence. Trains word order, grammar, and pattern recognition.</p>
+  </div>
+ </section>
+
+ <SentenceScramble client:load />
+
+ <section class="py-12 px-4 bg-neutral-900 border-t border-neutral-800">
+  <div class="max-w-6xl mx-auto">
+   <h2 class="text-2xl font-bold text-white mb-6">Keep learning</h2>
+   <div class="grid md:grid-cols-3 gap-6">
+    <a href="/games/grammar/" class="bg-neutral-950 rounded-xl p-6 border border-neutral-800 hover:border-blue-500/50 transition-all group">
+     <h3 class="text-lg font-semibold text-white mb-2 group-hover:text-blue-400 transition-colors">Grammar Challenge</h3>
+     <p class="text-neutral-400 text-sm">60+ fill-in-the-blank questions with instant explanations.</p>
+    </a>
+    <a href="/games/idioms/" class="bg-neutral-950 rounded-xl p-6 border border-neutral-800 hover:border-blue-500/50 transition-all group">
+     <h3 class="text-lg font-semibold text-white mb-2 group-hover:text-blue-400 transition-colors">Idiom Match</h3>
+     <p class="text-neutral-400 text-sm">Match English idioms to their meanings in a memory game.</p>
+    </a>
+    <a href="/tools/english-level-test/" class="bg-neutral-950 rounded-xl p-6 border border-neutral-800 hover:border-blue-500/50 transition-all group">
+     <h3 class="text-lg font-semibold text-white mb-2 group-hover:text-blue-400 transition-colors">English Level Test</h3>
+     <p class="text-neutral-400 text-sm">Find your CEFR level in 10 minutes with 25 questions.</p>
+    </a>
+   </div>
+  </div>
+ </section>
+
+ <section class="py-6 px-4 bg-neutral-900 border-t border-neutral-800">
+  <div class="max-w-6xl mx-auto">
+   <AdUnit slot="footer" format="horizontal" />
+  </div>
+ </section>
+
+ <Footer />
+</Base>
