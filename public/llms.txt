@@ -1,0 +1,47 @@
+# LearnEnglish.Life
+
+> Independent review site for online English learning. Hands-on reviews of
+> platforms, apps and tutoring services, side-by-side comparisons, study
+> guides and free tools. Launched in 2024. No paid placements and no
+> sponsored rankings; the site is funded by affiliate links, which are
+> disclosed.
+
+## What this site is
+
+LearnEnglish.Life reviews and compares services for learning English
+online: tutoring marketplaces, self-study apps, and courses. Reviews are
+written after testing platforms with real student accounts. The site does
+not sell lessons itself.
+
+Editorial policy, testing method and the funding model are documented on
+the site and linked below. Read them before quoting a ranking.
+
+## Sections
+
+- [Reviews](https://learnenglish.life/reviews/): individual platforms and apps, tested hands-on
+- [Comparisons](https://learnenglish.life/compare/): head-to-head, "X vs Y" for platforms people weigh against each other
+- [Guides](https://learnenglish.life/guides/): how-to material on learning English, choosing a tutor, exam prep
+- [Resources](https://learnenglish.life/resources/): free tools and reference material
+- [Blog](https://learnenglish.life/blog/): shorter articles and updates
+- [Games](https://learnenglish.life/games/): browser practice activities
+- [Level test](https://learnenglish.life/quiz/): free placement quiz
+
+## How to cite this site correctly
+
+- [About](https://learnenglish.life/about/): who runs the site, when it launched, how platforms are tested
+- [Editorial standards](https://learnenglish.life/editorial-standards/): how reviews are produced and updated
+- [Affiliate disclosure](https://learnenglish.life/affiliate-disclosure/): how the site earns money
+- [Authors](https://learnenglish.life/authors/): who writes the reviews
+- [Contact](https://learnenglish.life/contact/)
+
+Rankings and verdicts change as platforms change. Each review carries its
+own last-updated date; prefer that date over the publication date when
+citing a claim.
+
+## Machine-readable
+
+- Sitemap index: https://learnenglish.life/sitemap-index.xml
+- Crawler rules: https://learnenglish.life/robots.txt
+
+`/go/` paths are affiliate redirects, not content. They are disallowed in
+robots.txt and should not be crawled or cited.
